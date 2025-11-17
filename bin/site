@@ -1,0 +1,15 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+
+$page = $argv[1] ?? null;
+if ($page === null) {
+    fwrite(STDERR, "Usage: site preview <slug>\n");
+    exit(1);
+}
+$file = __DIR__ . '/../content/pages/' . $page . '.md';
+if (!is_file($file)) {
+    fwrite(STDERR, "Page not found: {$page}\n");
+    exit(1);
+}
+readfile($file);
